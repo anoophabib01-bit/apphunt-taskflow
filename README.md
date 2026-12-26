@@ -158,16 +158,117 @@ Uses the browser-native **Web Speech API** (free, no API key). Falls back to Ope
 
 Sends the image directly to **GPT-4o Vision** along with a text prompt — no separate image pipeline needed.
 
-## Deployment
+## Railway Deployment
 
-**Currently deployed on Railway.**
+Taskflow AI is live and running on Railway.
 
-To deploy your own:
-1. Push to GitHub
-2. Connect repo to Railway
-3. Set environment variables in Railway dashboard
-4. Run Supabase migrations: `supabase db push`
-5. Deploy!
+### Live URL
+
+**https://taskflow-ai-production-aea695e7.up.railway.app**
+
+### Railway Project Details
+
+| Field | Value |
+|---|---|
+| **Project name** | taskflow-ai |
+| **Project ID** | `e4b49014-4160-4110-8e95-4b7e4edcdfed` |
+| **Environment** | production |
+| **Environment ID** | `0a13e190-8353-499b-bedd-1291a3157a35` |
+| **Region** | sfo (San Francisco) |
+| **Status** | ✅ Online |
+| **Replicas** | 1 running, 0 crashed |
+
+### Service Details
+
+| Field | Value |
+|---|---|
+| **Service name** | taskflow-ai |
+| **Service ID** | `cef76a70-6eac-4f9d-b013-71425f900eab` |
+| **Latest deployment ID** | `418ec21a-66a4-4615-a317-0216da929f72` |
+| **Deployment status** | ✅ SUCCESS |
+| **Last deployed** | 2026-12-26 16:42:59 IST |
+| **Public domain** | `taskflow-ai-production-aea695e7.up.railway.app` |
+| **Internal domain** | `taskflow-ai.railway.internal` |
+| **Port** | 3000 |
+| **Build system** | Nixpacks (auto-detected from package.json) |
+| **Start command** | `next start` (from `package.json` scripts) |
+
+### Environment Variables on Railway
+
+These are set in the Railway dashboard (not in code):
+
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL (client-side) |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key (client-side) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase admin key (server-side only) |
+| `PORT` | Set to `3000` by Railway |
+| `RAILWAY_*` | Auto-injected by Railway (project, env, service IDs, domains) |
+
+> **Note:** `OPENAI_API_KEY`, `STRIPE_*`, `SENTRY_*`, and `RESEND_API_KEY` are **not yet set** on Railway. The app deploys and auth works because those features aren't wired up yet. Add them in the Railway dashboard when building those features.
+
+### How to Deploy Updates
+
+```bash
+# 1. Make your code changes locally
+
+# 2. Commit and push to GitHub
+git add -A
+git commit -m "feat: your change"
+git push
+
+# 3. Railway auto-deploys from the main branch
+#    Watch the deploy: railway logs
+```
+
+### How to Redeploy Manually
+
+```bash
+railway redeploy
+```
+
+### How to View Logs
+
+```bash
+# Tail live logs
+railway logs
+
+# Open in browser
+railway open
+```
+
+### How to SSH into the Running Container
+
+```bash
+railway shell
+```
+
+### How to Update Environment Variables
+
+```bash
+# Set a variable
+railway variables set OPENAI_API_KEY=sk-...
+
+# List all variables
+railway variables
+```
+
+### How to Connect a Custom Domain
+
+1. Go to Railway dashboard → taskflow-ai → Settings → Domains
+2. Add your domain
+3. Update your DNS CNAME to point to `taskflow-ai-production-aea695e7.up.railway.app`
+
+### Deployment History
+
+| Deployment ID | Status | Date |
+|---|---|---|
+| `418ec21a` | ✅ SUCCESS | 2026-12-26 16:42 IST |
+| `059d7f11` | REMOVED | 2026-12-26 16:42 IST |
+| `6ee5baf3` | REMOVED | 2026-12-26 16:42 IST |
+| `c689b4a8` | REMOVED | 2026-12-26 13:51 IST |
+| `8e6dd7c2` | REMOVED | 2026-12-26 13:44 IST |
+| ... | ... | ... |
 
 ## Tech Stack
 
